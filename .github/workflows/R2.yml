@@ -1,0 +1,35 @@
+name: R1 y R2 - Ejecución manual y automática
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Modo de ejecución
+        required: true
+        type: choice
+        options:
+          - basico
+          - detallado
+        default: basico
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirmar ejecución automática
+        if: ${{ github.event_name == 'push' }}
+        run: echo "Ejecución automática tras un push"
+
+      - name: Mostrar el modo seleccionado
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo "Modo seleccionado ${{ inputs.modo }}"
+
+      - name: Consultar las versiones de Git y Python
+        if: ${{ inputs.modo == 'detallado' }}
+        run: |
+          git --version
+          python3 --version
