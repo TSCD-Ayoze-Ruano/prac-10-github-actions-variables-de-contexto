@@ -1,0 +1,19 @@
+name: R3 - Diagnóstico seguro
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar campos no sensibles
+        run: |
+          echo "Evento: ${{ github.event_name }}"
+          echo "Sistema operativo: ${{ runner.os }}"
+          echo "Arquitectura: ${{ runner.arch }}"
+          echo "Estado actual del job: ${{ job.status }}"
+          
+          
