@@ -1,0 +1,31 @@
+name: R1 - Ejecución manual
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Modo de ejecución
+        required: true
+        type: choice
+        options:
+          - basico
+          - detallado
+        default: basico
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar el modo seleccionado
+        run: echo "Modo seleccionado ${{ inputs.modo }}"
+
+      - name: Consultar las versiones de Git y Python
+        if: ${{ inputs.modo == 'detallado' }}
+        run: |
+          git --version
+          python3 --version
+          
+          
