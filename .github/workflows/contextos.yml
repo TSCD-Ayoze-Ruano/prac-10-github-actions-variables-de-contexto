@@ -1,0 +1,25 @@
+name: Práctica 10 - Contextos
+
+on: [push]
+
+permissions:
+  contents: read
+
+env:
+  PRACTICA: P10
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar datos de la ejecución
+        id: datos
+        run: |
+          echo "Práctica: ${{ env.PRACTICA }}"
+          echo "Evento: ${{ github.event_name }}"
+          echo "Sistema operativo: ${{ runner.os }}"
+
+      - name: Comprobar el resultado del paso anterior
+        if: ${{ steps.datos.outcome == 'success' }}
+        run: echo "El paso anterior terminó correctamente"
+
